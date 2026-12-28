@@ -1,235 +1,120 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import Image from 'next/image';
-import { 
-  easings, 
-  heroStagger, 
-  fadeUp, 
-  float, 
-  buttonSpring 
-} from '@/lib/animations';
-import { useMousePosition } from '@/hooks/useAnimation';
+import HeroNetwork from '@/components/ui/HeroNetwork';
+import Magnetic from '@/components/ui/Magnetic';
+import { useReducedMotion } from '@/hooks/useAnimation';
 
-// Premium stagger delays for text reveal - creates natural reading rhythm
-const TEXT_STAGGER_DELAYS = [0.2, 0.3, 0.4, 0.5, 0.6];
+const name = 'Muhammad Sohaib Iqbal';
 
 export default function Hero() {
-  const { x, y } = useMousePosition();
-  
-  // Calculate subtle parallax offset based on mouse position
-  // Very gentle movement (divided by 100) - just enough to feel premium
-  const parallaxX = typeof window !== 'undefined' ? (x - window.innerWidth / 2) / 100 : 0;
-  const parallaxY = typeof window !== 'undefined' ? (y - window.innerHeight / 2) / 100 : 0;
+  const reducedMotion = useReducedMotion();
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
-      {/* Note: Background gradients now handled by BackgroundGradient component in page.tsx */}
+    <section id="home" className="relative flex min-h-screen items-end overflow-hidden pt-24 pb-16 md:items-center md:pb-0">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(224,161,90,0.16),transparent_32%),radial-gradient(circle_at_80%_70%,rgba(196,132,58,0.1),transparent_28%)]" />
+      <HeroNetwork />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#100e0c]/20 via-transparent to-[#100e0c]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Text Content - Staggered reveal using variants */}
-          <motion.div
-            variants={heroStagger}
-            initial="hidden"
-            animate="visible"
-            className="text-center md:text-left order-2 md:order-1"
+      <div className="shell relative z-10 grid items-end gap-12 py-10 md:grid-cols-[1.4fr_0.6fr] md:items-center">
+        <div>
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="kicker mb-6"
           >
-            {/* "Hello, I'm" - First line reveal */}
-            <motion.p
-              variants={fadeUp}
-              className="text-blue-400 font-medium text-lg mb-4"
-            >
-              Hello, I&apos;m
-            </motion.p>
+            Full Stack Developer · Islamabad / Rawalpindi
+          </motion.p>
 
-            {/* Name - Main heading with gradient text */}
-            <motion.h1
-              variants={fadeUp}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4"
-            >
-              <span className="gradient-text">Muhammad Sohaib Iqbal</span>
-            </motion.h1>
-
-            {/* Title */}
-            <motion.h2
-              variants={fadeUp}
-              className="text-2xl sm:text-3xl md:text-4xl text-gray-300 mb-6"
-            >
-              Full Stack Developer
-            </motion.h2>
-
-            {/* Bio */}
-            <motion.p
-              variants={fadeUp}
-              className="text-gray-400 text-lg mb-8 max-w-xl mx-auto md:mx-0"
-            >
-              Building scalable web and mobile applications with modern technologies. 
-              Proficient in React, Next.js, Node.js, TypeScript, and AWS. 
-              Passionate about delivering clean, performant, and production-ready solutions.
-            </motion.p>
-
-            {/* CTA Buttons - Spring animation on hover */}
-            <motion.div
-              variants={fadeUp}
-              className="flex flex-wrap gap-4 justify-center md:justify-start"
-            >
-              <motion.a
-                href="#projects"
-                className="px-8 py-3 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full font-semibold text-white shadow-lg shadow-blue-500/25"
-                variants={buttonSpring}
-                whileHover="hover"
-                whileTap="tap"
-              >
-                View Work
-              </motion.a>
-              <motion.a
-                href="#contact"
-                className="px-8 py-3 glass border border-gray-600 rounded-full font-semibold text-white"
-                variants={buttonSpring}
-                whileHover="hover"
-                whileTap="tap"
-              >
-                Contact Me
-              </motion.a>
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div
-              variants={fadeUp}
-              className="flex items-center gap-6 mt-8 justify-center md:justify-start"
-            >
-              {[
-                { href: 'https://github.com/sohaibiqbal3429', icon: Github, label: 'GitHub' },
-                { href: 'https://www.linkedin.com/in/muhammad-sohaib-085164268', icon: Linkedin, label: 'LinkedIn' },
-                { href: 'mailto:sohaibiqbal3429@gmail.com', icon: Mail, label: 'Email' },
-              ].map(({ href, icon: Icon, label }) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="text-gray-400 hover:text-white transition-colors"
-                  whileHover={{ scale: 1.15, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 10 }}
-                >
-                  <Icon size={28} />
-                </motion.a>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Image Section with Parallax Effect */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ 
-              opacity: 1, 
-              scale: 1,
-              x: parallaxX,
-              y: parallaxY,
-            }}
-            transition={{ 
-              opacity: { duration: 0.8, delay: 0.4 },
-              scale: { duration: 0.8, delay: 0.4 },
-              x: { type: 'spring', stiffness: 50, damping: 20 },
-              y: { type: 'spring', stiffness: 50, damping: 20 },
-            }}
-            className="relative order-1 md:order-2 flex justify-center"
+          <h1
+            aria-label={name}
+            className="display-title max-w-4xl text-[14vw] text-foreground sm:text-7xl lg:text-[6.4rem]"
           >
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96">
-              {/* Decorative rotating rings - smoother animation with Framer Motion */}
-              <motion.div
-                className="absolute inset-0 border-2 border-blue-500/30 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-              />
-              <motion.div
-                className="absolute inset-4 border-2 border-teal-500/30 rounded-full"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-              />
-              <motion.div
-                className="absolute inset-8 border-2 border-indigo-500/30 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              />
-              
-              {/* Image container with subtle glow pulse */}
-              <motion.div 
-                className="absolute inset-12 rounded-full overflow-hidden border-4 border-gray-700 shadow-2xl shadow-blue-500/20"
-                animate={{
-                  boxShadow: [
-                    '0 25px 50px -12px rgba(59, 130, 246, 0.2)',
-                    '0 25px 50px -12px rgba(59, 130, 246, 0.3)',
-                    '0 25px 50px -12px rgba(59, 130, 246, 0.2)',
-                  ],
-                }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <Image
-                  src="/images/Muhammad-Sohaib.png"
-                  alt="Muhammad Sohaib Iqbal - Professional Photo"
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </motion.div>
+            {name.split(' ').map((word, wordIndex) => (
+              <span key={word}>
+                <span className="mr-[0.28em] inline-block overflow-hidden align-bottom">
+                  <motion.span
+                    className="inline-block"
+                    initial={reducedMotion ? false : { y: '110%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.9, delay: 0.12 + wordIndex * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+                {wordIndex < name.split(' ').length - 1 ? ' ' : null}
+              </span>
+            ))}
+          </h1>
 
-              {/* Floating badges with continuous float animation */}
-              <motion.div
-                className="absolute -top-4 -right-4 glass px-4 py-2 rounded-full"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1 }}
-              >
-                <motion.span 
-                  className="text-sm font-semibold text-blue-400"
-                  animate="floating"
-                  variants={float}
-                >
-                  2+ Years Exp
-                </motion.span>
-              </motion.div>
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="mt-6 max-w-xl text-lg text-muted md:text-xl"
+          >
+            Building scalable systems that feel simple. React, Next.js, Node.js, TypeScript, MongoDB, and AWS — with motion and product care.
+          </motion.p>
 
-              <motion.div
-                className="absolute -bottom-4 -left-4 glass px-4 py-2 rounded-full"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 1.2 }}
-              >
-                <motion.span 
-                  className="text-sm font-semibold text-teal-400"
-                  animate="floating"
-                  variants={float}
-                  style={{ animationDelay: '0.5s' }}
-                >
-                  50+ Projects
-                </motion.span>
-              </motion.div>
-            </div>
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.58 }}
+            className="mt-8 flex flex-wrap gap-3"
+          >
+            <Magnetic>
+              <a href="#projects" className="amber-btn">
+                View work
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a href="#contact" className="ghost-btn">
+                Start a project
+              </a>
+            </Magnetic>
           </motion.div>
         </div>
 
-        {/* Scroll Indicator - Smooth bounce animation */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.35 }}
+          className="relative mx-auto w-48 sm:w-56 md:w-full md:max-w-xs"
         >
-          <motion.a 
-            href="#about" 
-            className="text-gray-400 hover:text-white transition-colors inline-block"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: [0.42, 0, 0.58, 1] }}
-          >
-            <ArrowDown size={32} />
-          </motion.a>
+          <div className="absolute -inset-3 rounded-[2rem] border border-amber/25" />
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.6rem] border border-white/10">
+            <Image
+              src="/images/Muhammad-Sohaib.png"
+              alt="Muhammad Sohaib Iqbal"
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 768px) 220px, 320px"
+            />
+          </div>
+          <div className="mt-4 flex items-center justify-between text-xs tracking-[0.18em] text-muted uppercase">
+            <span>Available</span>
+            <span className="text-amber">2+ years</span>
+          </div>
         </motion.div>
       </div>
+
+      <a
+        href="#about"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-muted md:flex md:flex-col md:items-center md:gap-2"
+        aria-label="Scroll to about"
+      >
+        <span className="text-[10px] tracking-[0.28em] uppercase">Scroll</span>
+        <motion.span
+          animate={reducedMotion ? undefined : { y: [0, 8, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ArrowDown size={18} />
+        </motion.span>
+      </a>
     </section>
   );
 }

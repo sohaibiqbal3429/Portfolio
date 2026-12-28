@@ -1,7 +1,12 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+import { useReducedMotion } from '@/hooks/useAnimation';
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const experiences = [
   {
@@ -44,94 +49,90 @@ const experiences = [
 ];
 
 export default function Experience() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [open, setOpen] = useState(0);
+
+  useGSAP(
+    () => {
+      if (reducedMotion || !lineRef.current) return;
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 70%',
+            end: 'bottom 70%',
+            scrub: true,
+          },
+        }
+      );
+    },
+    { scope: sectionRef, dependencies: [reducedMotion] }
+  );
+
   return (
-    <section id="experience" className="py-20 md:py-32 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-            Professional <span className="gradient-text">Experience</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            My journey through the tech industry
-          </p>
-        </motion.div>
+    <section id="experience" ref={sectionRef} className="section-pad relative">
+      <div className="shell">
+        <p className="kicker mb-5">Experience</p>
+        <h2 className="display-title mb-14 max-w-2xl text-5xl md:text-6xl">A short timeline with real production work.</h2>
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-0 md:left-1/2 transform md:-translate-x-px h-full w-0.5 bg-gradient-to-b from-blue-500 via-teal-500 to-indigo-500" />
+        <div className="relative pl-8 md:pl-0">
+          <div className="absolute top-0 bottom-0 left-[7px] w-px bg-white/10 md:left-1/2" />
+          <div
+            ref={lineRef}
+            className="absolute top-0 bottom-0 left-[7px] w-px origin-top bg-amber md:left-1/2"
+          />
 
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={`${exp.company}-${exp.period}`}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                className={`relative flex flex-col md:flex-row gap-8 ${
-                  index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                }`}
-              >
-                {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-r from-blue-500 to-teal-500 rounded-full border-4 border-gray-900 z-10 mt-6" />
-
-                {/* Content */}
-                <div className={`ml-8 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
-                  <motion.div
-                    whileHover={{ scale: 1.02 }}
-                    className="glass rounded-2xl p-6 hover:border-gray-600 transition-all duration-300"
-                  >
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <div className="flex items-center gap-2 mb-2">
-                          <Briefcase size={18} className="text-blue-400" />
-                          <span className="text-sm text-blue-400 font-medium">{exp.type}</span>
+          <div className="space-y-8">
+            {experiences.map((exp, index) => {
+              const expanded = open === index;
+              return (
+                <article
+                  key={`${exp.company}-${exp.period}`}
+                  className={`relative md:grid md:grid-cols-2 md:gap-16 ${index % 2 === 1 ? 'md:text-right' : ''}`}
+                >
+                  <span className="absolute top-6 left-[-29px] h-3.5 w-3.5 rounded-full border border-amber bg-[#100e0c] md:left-1/2 md:-translate-x-1/2" />
+                  <div className={index % 2 === 1 ? 'md:col-start-2' : ''}>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(expanded ? -1 : index)}
+                      className="panel w-full rounded-[1.4rem] p-6 text-left transition-colors hover:border-amber/30"
+                    >
+                      <div className={`flex items-start justify-between gap-4 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+                        <div>
+                          <p className="text-xs tracking-[0.2em] text-amber uppercase">{exp.type}</p>
+                          <h3 className="mt-2 text-2xl text-foreground">{exp.title}</h3>
+                          <p className="mt-1 text-muted">{exp.company}</p>
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-1">{exp.title}</h3>
-                        <p className="text-lg text-gray-300">{exp.company}</p>
+                        {exp.current && (
+                          <span className="rounded-full border border-amber/30 px-3 py-1 text-xs text-amber">Current</span>
+                        )}
                       </div>
-                      {exp.current && (
-                        <span className="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-full">
-                          Current
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Meta Info */}
-                    <div className="flex flex-wrap gap-4 mb-4 text-sm text-gray-400">
-                      <div className="flex items-center gap-1.5">
-                        <Calendar size={16} />
+                      <div className={`mt-4 flex flex-wrap gap-4 text-sm text-muted ${index % 2 === 1 ? 'md:justify-end' : ''}`}>
                         <span>{exp.period}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <MapPin size={16} />
                         <span>{exp.location}</span>
                       </div>
-                    </div>
-
-                    {/* Description */}
-                    <ul className="space-y-2">
-                      {exp.description.map((item, i) => (
-                        <li key={i} className="text-gray-300 text-sm leading-relaxed flex items-start gap-2">
-                          <span className="text-blue-400 mt-1.5">•</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                </div>
-
-                {/* Empty space for alternating layout */}
-                <div className="hidden md:block md:w-1/2" />
-              </motion.div>
-            ))}
+                      <div
+                        className={`grid transition-all duration-500 ${
+                          expanded ? 'mt-5 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <ul className="space-y-2 overflow-hidden text-sm leading-7 text-muted">
+                          {exp.description.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
