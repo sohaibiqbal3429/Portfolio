@@ -88,7 +88,7 @@ export function drawParticleLinks(
       const dist = distance(a.x, a.y, b.x, b.y);
       if (dist < maxDistance) {
         const alpha = (1 - dist / maxDistance) * 0.28;
-        strokeLine(context, a.x, a.y, b.x, b.y, `rgba(224,161,90,${alpha})`, 1);
+        strokeLine(context, a.x, a.y, b.x, b.y, `rgba(31,143,116,${alpha})`, 1);
       }
     }
   }
@@ -104,7 +104,7 @@ export function drawParticles(context: CanvasRenderingContext2D, particles: Part
       particle.label ? canvasInks.nodeHot : canvasInks.node
     );
     if (particle.label) {
-      context.fillStyle = 'rgba(243,238,230,0.62)';
+      context.fillStyle = 'rgba(23,48,42,0.62)';
       context.font = '11px Outfit, sans-serif';
       context.fillText(particle.label, particle.x + 8, particle.y - 8);
     }

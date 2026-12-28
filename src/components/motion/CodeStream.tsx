@@ -46,21 +46,21 @@ export default function CodeStream() {
   }, [reduced]);
 
   return (
-    <div className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0c0a08]">
-      <div className="flex flex-col gap-1 border-b border-white/10 px-5 py-3 text-xs tracking-[0.18em] text-muted uppercase sm:flex-row sm:items-center sm:justify-between">
+    <div className="overflow-hidden rounded-[1.6rem] border border-line bg-surface">
+      <div className="flex flex-col gap-1 border-b border-line px-5 py-3 text-xs tracking-[0.18em] text-muted uppercase sm:flex-row sm:items-center sm:justify-between">
         <span>Motion engine · live stream</span>
         <span className="text-amber">{recipeCount.toLocaleString()} recipes · 7,700+ lines</span>
       </div>
-      <pre className="h-[340px] overflow-auto p-5 font-mono text-[11px] leading-6 text-[#d8cfc3] md:text-[12px]">
+      <pre className="h-[340px] overflow-auto p-5 font-mono text-[11px] leading-6 text-foreground/80 md:text-[12px]">
         {SOURCE_LINES.map((line, index) => (
           <div key={`${line}-${index}`} className={`whitespace-pre ${index < visible ? 'opacity-100' : 'opacity-0'}`}>
-            <span className="mr-4 inline-block w-6 text-right text-white/25">{index + 1}</span>
+            <span className="mr-4 inline-block w-6 text-right text-foreground/30">{index + 1}</span>
             <span className={index === visible - 1 ? 'text-amber' : undefined}>{line || ' '}</span>
           </div>
         ))}
       </pre>
       <p className="px-5 pb-2 text-[10px] tracking-[0.16em] text-muted uppercase md:hidden">Swipe sideways to read full lines</p>
-      <div className="overflow-x-auto border-t border-white/10 px-5 py-3 font-mono text-[11px] whitespace-nowrap text-muted">
+      <div className="overflow-x-auto border-t border-line px-5 py-3 font-mono text-[11px] whitespace-nowrap text-muted">
         {sample.map((recipe) => recipe.id).join('  ·  ')}
       </div>
     </div>

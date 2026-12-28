@@ -83,7 +83,7 @@ export default function HeroNetwork() {
           const distance = Math.hypot(node.x - other.x, node.y - other.y);
           if (distance < 150) {
             const alpha = 1 - distance / 150;
-            context.strokeStyle = `rgba(224, 161, 90, ${alpha * 0.28})`;
+            context.strokeStyle = `rgba(31, 143, 116, ${alpha * 0.28})`;
             context.lineWidth = 1;
             context.beginPath();
             context.moveTo(node.x, node.y);
@@ -93,12 +93,12 @@ export default function HeroNetwork() {
         }
 
         context.beginPath();
-        context.fillStyle = node.label ? 'rgba(236, 192, 125, 0.95)' : 'rgba(243, 238, 230, 0.55)';
+        context.fillStyle = node.label ? 'rgba(31, 143, 116, 0.95)' : 'rgba(23, 48, 42, 0.45)';
         context.arc(node.x, node.y, node.r, 0, Math.PI * 2);
         context.fill();
 
         if (node.label) {
-          context.fillStyle = 'rgba(243, 238, 230, 0.62)';
+          context.fillStyle = 'rgba(23, 48, 42, 0.62)';
           context.font = '11px Outfit, sans-serif';
           context.fillText(node.label, node.x + 8, node.y - 8);
         }

@@ -19,14 +19,14 @@ export function mountFlagshipScene(canvas: HTMLCanvasElement, reduced: boolean):
 
   const paint = (time: number) => {
     const { context, width, height } = surface;
-    clearSurface(surface, '#0b0f19');
+    clearSurface(surface, '#10211d');
     roundedRect(context, 0, 0, width, height, 24);
     context.save();
     context.clip();
 
     context.fillStyle = withAlpha(luxuryPalette.paperAccent, 0.08);
     context.fillRect(0, 0, width, 42);
-    context.fillStyle = withAlpha(luxuryPalette.ivory, 0.8);
+    context.fillStyle = withAlpha(luxuryPalette.cream, 0.86);
     context.font = '12px Outfit, sans-serif';
     context.fillText('BTC / USDT  ·  15m practice view', 18, 26);
     context.fillStyle = withAlpha(luxuryPalette.paperAccent, 0.95);
@@ -40,7 +40,7 @@ export function mountFlagshipScene(canvas: HTMLCanvasElement, reduced: boolean):
     drawCandles(context, candles, pad, chartY, width - pad * 2, chartH, progress);
     drawTrendLine(context, candles, pad, chartY, width - pad * 2, chartH, progress);
 
-    context.fillStyle = withAlpha(luxuryPalette.ivory, 0.55);
+    context.fillStyle = withAlpha(luxuryPalette.cream, 0.62);
     context.fillText('Example only  ·  Past tests are not promises', pad, height - 16);
     context.restore();
   };

@@ -82,7 +82,7 @@ export default function Experience() {
         <h2 className="display-title mb-14 max-w-2xl text-5xl md:text-6xl">A short timeline with real production work.</h2>
 
         <div className="relative pl-8 md:pl-0">
-          <div className="absolute top-0 bottom-0 left-[7px] w-px bg-white/10 md:left-1/2" />
+          <div className="absolute top-0 bottom-0 left-[7px] w-px bg-line md:left-1/2" />
           <div
             ref={lineRef}
             className="absolute top-0 bottom-0 left-[7px] w-px origin-top bg-amber md:left-1/2"
@@ -96,7 +96,7 @@ export default function Experience() {
                   key={`${exp.company}-${exp.period}`}
                   className={`relative md:grid md:grid-cols-2 md:gap-16 ${index % 2 === 1 ? 'md:text-right' : ''}`}
                 >
-                  <span className="absolute top-6 left-[-29px] h-3.5 w-3.5 rounded-full border border-amber bg-[#100e0c] md:left-1/2 md:-translate-x-1/2" />
+                  <span className="absolute top-6 left-[-29px] h-3.5 w-3.5 rounded-full border border-amber bg-background md:left-1/2 md:-translate-x-1/2" />
                   <div className={index % 2 === 1 ? 'md:col-start-2' : ''}>
                     <button
                       type="button"

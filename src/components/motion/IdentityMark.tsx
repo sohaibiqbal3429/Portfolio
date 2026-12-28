@@ -47,7 +47,7 @@ export default function IdentityMark({ label = 'MS' }: { label?: string }) {
   }, [reduced]);
 
   return (
-    <div className="relative aspect-square w-full overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#14110e]">
+    <div className="relative aspect-square w-full overflow-hidden rounded-[1.8rem] border border-line bg-surface">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center">
         <p className="display-title text-4xl text-foreground">{label}</p>

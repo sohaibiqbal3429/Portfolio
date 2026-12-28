@@ -34,7 +34,7 @@ export default function Skills() {
   );
 
   return (
-    <section id="skills" className="section-pad relative bg-[#14110e]">
+    <section id="skills" className="section-pad relative bg-charcoal">
       <div className="shell">
         <p className="kicker mb-5">Skills</p>
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -58,7 +58,7 @@ export default function Skills() {
                   className={`flex items-center justify-between rounded-2xl border px-5 py-4 text-left transition-all ${
                     selected
                       ? 'border-amber/50 bg-amber/10 text-foreground'
-                      : 'border-white/10 text-muted hover:border-white/20 hover:text-foreground'
+                      : 'border-line text-muted hover:border-foreground/20 hover:text-foreground'
                   }`}
                 >
                   <span className="text-lg">{category.title}</span>
@@ -80,7 +80,7 @@ export default function Skills() {
                     y1="50%"
                     x2={`${x}%`}
                     y2={`${y}%`}
-                    stroke="rgba(224,161,90,0.28)"
+                    stroke="rgba(31,143,116,0.28)"
                     strokeWidth="1"
                   />
                 );
@@ -88,7 +88,7 @@ export default function Skills() {
             </svg>
 
             <div className="relative z-10 flex h-full min-h-[280px] flex-col justify-between">
-              <div className="mx-auto rounded-full border border-amber/40 bg-[#100e0c] px-5 py-2 text-sm tracking-[0.18em] text-amber uppercase">
+              <div className="mx-auto rounded-full border border-amber/40 bg-surface px-5 py-2 text-sm tracking-[0.18em] text-amber uppercase">
                 {current.title}
               </div>
               <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -98,7 +98,7 @@ export default function Skills() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04 }}
-                    className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-foreground"
+                    className="rounded-full border border-line bg-surface px-4 py-2 text-sm text-foreground"
                   >
                     {skill}
                   </motion.span>
