@@ -7,29 +7,27 @@ import Projects from '@/components/Projects';
 import Education from '@/components/Education';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import { ScrollProgress, BackgroundGradient } from '@/components/ui/Animations';
+import { ScrollProgress } from '@/components/ui/Animations';
 
 export default function Home() {
   return (
     <main className="relative">
-      {/* Scroll progress indicator - shows reading progress */}
+      <a
+        href="#home"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-ink"
+      >
+        Skip to content
+      </a>
       <ScrollProgress />
-      
-      {/* Subtle animated background gradients - adds depth without distraction */}
-      <BackgroundGradient />
-      
-      {/* Main content - z-10 to sit above background */}
-      <div className="relative z-10">
-        <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Education />
-        <Contact />
-        <Footer />
-      </div>
+      <Navbar />
+      <Hero />
+      <About />
+      <Skills />
+      <Experience />
+      <Projects />
+      <Education />
+      <Contact />
+      <Footer />
     </main>
   );
 }
