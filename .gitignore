@@ -19,4 +19,7 @@ out/
 # Coverage
 coverage/
 .nyc_output/
+
+# TypeScript
+*.tsbuildinfo
 ```

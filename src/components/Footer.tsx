@@ -6,6 +6,8 @@ const quickLinks = [
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Experience', href: '#experience' },
+  { name: 'Signal School', href: '#flagship' },
+  { name: 'AI workflow', href: '#ai' },
   { name: 'Projects', href: '#projects' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -50,7 +52,7 @@ export default function Footer() {
       </div>
       <div className="shell flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-muted md:flex-row md:justify-between">
         <p>© {currentYear} Muhammad Sohaib Iqbal. All rights reserved.</p>
-        <p>Designed as a living system.</p>
+        <p>Flagship: Signal School · stategy-iota.vercel.app</p>
       </div>
     </footer>
   );
