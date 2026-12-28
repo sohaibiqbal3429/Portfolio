@@ -34,35 +34,78 @@ const SOURCE_LINES = [
 
 export default function CodeStream() {
   const reduced = useReducedMotion();
-  const [visible, setVisible] = useState(reduced ? SOURCE_LINES.length : 1);
-  const sample = useMemo(() => motionRecipes.slice(0, 8), []);
+  const [streamed, setStreamed] = useState(1);
+  const visible = reduced ? SOURCE_LINES.length : streamed;
+  const recipes = useMemo(() => motionRecipes.slice(0, 12).map((recipe) => recipe.id), []);
+  const ticker = useMemo(() => [...recipes, ...recipes], [recipes]);
+  const complete = visible >= SOURCE_LINES.length;
+  const progress = visible / SOURCE_LINES.length;
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || complete) return;
+
     const id = window.setInterval(() => {
-      setVisible((count) => (count >= SOURCE_LINES.length ? 1 : count + 1));
-    }, 180);
+      setStreamed((count) => Math.min(SOURCE_LINES.length, count + 1));
+    }, 160);
+
     return () => window.clearInterval(id);
-  }, [reduced]);
+  }, [complete, reduced]);
 
   return (
-    <div className="overflow-hidden rounded-[1.6rem] border border-line bg-surface">
-      <div className="flex flex-col gap-1 border-b border-line px-5 py-3 text-xs tracking-[0.18em] text-muted uppercase sm:flex-row sm:items-center sm:justify-between">
-        <span>Motion engine · live stream</span>
-        <span className="text-amber">{recipeCount.toLocaleString()} recipes · 7,700+ lines</span>
+    <article className="code-stream flex w-full min-w-0 max-w-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-surface">
+      <header className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-2 text-[11px] tracking-[0.18em] text-muted uppercase">
+          <span
+            className={`inline-block h-1.5 w-1.5 rounded-full bg-amber ${complete || reduced ? 'opacity-70' : 'code-stream-live'}`}
+            aria-hidden="true"
+          />
+          Motion engine · live stream
+        </p>
+        <p className="text-[11px] tracking-[0.14em] text-amber uppercase">
+          {recipeCount.toLocaleString()} recipes · 7,700+ lines
+        </p>
+      </header>
+
+      <div className="h-px bg-line" aria-hidden="true" />
+      <div className="h-0.5 bg-charcoal" aria-hidden="true">
+        <div className="h-full bg-amber transition-[width] duration-200 ease-out" style={{ width: `${progress * 100}%` }} />
       </div>
-      <pre className="h-[340px] overflow-auto p-5 font-mono text-[11px] leading-6 text-foreground/80 md:text-[12px]">
-        {SOURCE_LINES.map((line, index) => (
-          <div key={`${line}-${index}`} className={`whitespace-pre ${index < visible ? 'opacity-100' : 'opacity-0'}`}>
-            <span className="mr-4 inline-block w-6 text-right text-foreground/30">{index + 1}</span>
-            <span className={index === visible - 1 ? 'text-amber' : undefined}>{line || ' '}</span>
-          </div>
-        ))}
-      </pre>
-      <p className="px-5 pb-2 text-[10px] tracking-[0.16em] text-muted uppercase md:hidden">Swipe sideways to read full lines</p>
-      <div className="overflow-x-auto border-t border-line px-5 py-3 font-mono text-[11px] whitespace-nowrap text-muted">
-        {sample.map((recipe) => recipe.id).join('  ·  ')}
+
+      <div
+        role="region"
+        aria-label="Motion engine source"
+        className="code-stream-pane min-w-0 overflow-hidden px-4 py-4 font-mono text-[11px] leading-6 text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-amber/40 focus-visible:ring-inset md:px-5 md:text-[12px]"
+      >
+        {SOURCE_LINES.slice(0, visible).map((line, index) => {
+          const lineNumber = index + 1;
+          const active = !complete && lineNumber === visible;
+          return (
+            <div
+              key={`${lineNumber}-${line}`}
+              data-line={lineNumber}
+              className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-3"
+            >
+              <span className="text-right text-foreground/30 select-none">{lineNumber}</span>
+              <span className={`code-stream-line min-w-0 whitespace-pre-wrap break-words ${active ? 'text-amber' : ''}`}>
+                {line || ' '}
+                {active ? <span className="code-stream-caret" aria-hidden="true" /> : null}
+              </span>
+            </div>
+          );
+        })}
       </div>
-    </div>
+
+      <div className="code-stream-ticker" aria-hidden="true">
+        <div className={`code-stream-ticker-track ${reduced ? 'code-stream-ticker-static' : ''}`}>
+          {(reduced ? recipes : ticker).map((id, index) => (
+            <span key={`${id}-${index}`} className="shrink-0">
+              {index > 0 ? <span className="mr-3 text-foreground/25">·</span> : null}
+              {id}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="sr-only">Sample recipes: {recipes.join(', ')}</p>
+    </article>
   );
 }

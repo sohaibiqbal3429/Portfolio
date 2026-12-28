@@ -68,7 +68,9 @@ export default function AiWorkflow() {
           viewport={{ once: true }}
           className="mt-8 grid gap-6 lg:grid-cols-2"
         >
-          <CodeStream />
+          <div className="min-w-0">
+            <CodeStream />
+          </div>
           <div className="space-y-6">
             <TerminalReplay />
             <div className="panel rounded-[1.4rem] p-6">
