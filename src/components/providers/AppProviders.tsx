@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CustomCursor from '@/components/ui/CustomCursor';
+import AmbientField from '@/components/motion/AmbientField';
 import { useReducedMotion } from '@/hooks/useAnimation';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,6 +44,7 @@ export default function AppProviders({ children }: { children: React.ReactNode }
   return (
     <>
       <CustomCursor />
+      <AmbientField />
       <div className="grain" aria-hidden="true" />
       {children}
     </>
