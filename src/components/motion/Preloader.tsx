@@ -46,7 +46,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[120] flex items-end bg-[#0c0a08] px-6 py-10 md:px-12"
+          className="fixed inset-0 z-[120] flex items-end bg-background px-6 py-10 md:px-12"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -24 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -54,7 +54,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
           <div className="w-full">
             <p className="kicker mb-6">Studio load</p>
             <p className="display-title text-5xl md:text-7xl">{title}</p>
-            <div className="mt-8 h-px w-full bg-white/10">
+            <div className="mt-8 h-px w-full bg-line">
               <div className="h-px bg-amber" style={{ width: `${progress * 100}%` }} />
             </div>
             <div className="mt-4 flex items-center justify-between text-xs tracking-[0.2em] text-muted uppercase">

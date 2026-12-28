@@ -31,7 +31,7 @@ export default function TerminalReplay() {
   }, [reduced]);
 
   return (
-    <div className="rounded-[1.2rem] border border-white/10 bg-[#0c0a08] p-5 font-mono text-sm leading-7">
+    <div className="rounded-[1.2rem] border border-line bg-surface p-5 font-mono text-sm leading-7">
       {terminalFrames.slice(0, index + 1).map((line, lineIndex) => (
         <p key={line} className={lineIndex === index ? 'text-amber' : 'text-muted'}>
           <span className="mr-2 text-amber/60">›</span>

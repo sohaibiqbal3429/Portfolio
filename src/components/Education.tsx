@@ -50,7 +50,7 @@ export default function Education() {
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {certifications.map((cert) => (
-            <div key={cert.name} className="rounded-2xl border border-white/10 px-5 py-4">
+            <div key={cert.name} className="rounded-2xl border border-line bg-surface px-5 py-4">
               <p className="text-foreground">{cert.name}</p>
               <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
             </div>

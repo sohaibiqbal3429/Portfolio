@@ -105,15 +105,15 @@ export function drawChartGrid(
   width: number,
   height: number
 ): void {
-  context.strokeStyle = withAlpha(luxuryPalette.ivory, 0.06);
+  context.strokeStyle = withAlpha(luxuryPalette.cream, 0.08);
   context.lineWidth = 1;
   for (let i = 0; i <= 4; i += 1) {
     const gy = y + (height / 4) * i;
-    strokeLine(context, x, gy, x + width, gy, withAlpha(luxuryPalette.ivory, 0.06));
+    strokeLine(context, x, gy, x + width, gy, withAlpha(luxuryPalette.cream, 0.08));
   }
   for (let i = 0; i <= 6; i += 1) {
     const gx = x + (width / 6) * i;
-    strokeLine(context, gx, y, gx, y + height, withAlpha(luxuryPalette.ivory, 0.05));
+    strokeLine(context, gx, y, gx, y + height, withAlpha(luxuryPalette.cream, 0.06));
   }
 }
 

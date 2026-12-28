@@ -8,7 +8,7 @@ const quickLinks = [
   { name: 'Experience', href: '#experience' },
   { name: 'Signal School', href: '#flagship' },
   { name: 'AI workflow', href: '#ai' },
-  { name: 'Projects', href: '#projects' },
+  { name: 'Work', href: '#projects' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -16,7 +16,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-[#100e0c]">
+    <footer className="border-t border-line bg-background">
       <div className="shell grid gap-10 py-12 md:grid-cols-3">
         <div>
           <Link href="#home" aria-label="Muhammad Sohaib Iqbal home" className="inline-flex items-center gap-3">
@@ -50,7 +50,7 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="shell flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-muted md:flex-row md:justify-between">
+      <div className="shell flex flex-col gap-2 border-t border-line py-6 text-sm text-muted md:flex-row md:justify-between">
         <p>© {currentYear} Muhammad Sohaib Iqbal. All rights reserved.</p>
         <p>Flagship: Signal School · stategy-iota.vercel.app</p>
       </div>

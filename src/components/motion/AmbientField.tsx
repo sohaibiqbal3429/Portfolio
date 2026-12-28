@@ -18,7 +18,7 @@ export default function AmbientField() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-70"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-40"
       aria-hidden="true"
     />
   );

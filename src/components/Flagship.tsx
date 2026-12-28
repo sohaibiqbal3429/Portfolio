@@ -10,8 +10,8 @@ import { signalSchoolBeats } from '@/lib/motion/sequences';
 
 export default function Flagship() {
   return (
-    <section id="flagship" className="section-pad relative overflow-hidden bg-[#0d1118]">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(94,234,212,0.12),transparent_32%),radial-gradient(circle_at_10%_80%,rgba(224,161,90,0.1),transparent_28%)]" />
+    <section id="flagship" className="section-pad relative overflow-hidden bg-charcoal">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(31,143,116,0.12),transparent_32%),radial-gradient(circle_at_10%_80%,rgba(61,190,154,0.1),transparent_28%)]" />
       <div className="shell relative">
         <p className="kicker mb-5">Flagship project</p>
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -40,7 +40,7 @@ export default function Flagship() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <TiltCard className="overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0b0f19] p-3">
+          <TiltCard className="overflow-hidden rounded-[1.8rem] border border-line bg-[#10211d] p-3">
             <FlagshipChart />
           </TiltCard>
 
@@ -55,7 +55,7 @@ export default function Flagship() {
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
               {flagshipProject.techStack.map((tech) => (
-                <span key={tech} className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted">
+                <span key={tech} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
                   {tech}
                 </span>
               ))}
@@ -80,7 +80,7 @@ export default function Flagship() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.08 }}
-              className="rounded-[1.4rem] border border-white/10 bg-white/5 p-5"
+              className="rounded-[1.4rem] border border-line bg-surface p-5"
             >
               <p className="text-xs tracking-[0.2em] text-amber uppercase">0{index + 1}</p>
               <h3 className="mt-3 text-2xl">{beat.label}</h3>

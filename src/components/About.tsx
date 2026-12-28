@@ -60,7 +60,7 @@ export default function About() {
             ))}
           </div>
 
-          <div className="about-reveal mt-10 grid grid-cols-3 gap-4 border-y border-white/10 py-6">
+          <div className="about-reveal mt-10 grid grid-cols-3 gap-4 border-y border-line py-6">
             {[
               { value: 2, suffix: '+', label: 'Years' },
               { value: 50, suffix: '+', label: 'Projects' },

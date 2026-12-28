@@ -15,7 +15,7 @@ export function mountAiScene(canvas: HTMLCanvasElement, reduced: boolean): { sto
     const height = parent?.clientHeight ?? 280;
     resizeSurface(surface, width, height);
     agents = spawnFlowAgents(width < 768 ? 40 : 80, width, height, 33);
-    surface.context.fillStyle = '#100e0c';
+    surface.context.fillStyle = '#f3f6f4';
     surface.context.fillRect(0, 0, width, height);
   };
 
@@ -51,5 +51,5 @@ export function mountAiScene(canvas: HTMLCanvasElement, reduced: boolean): { sto
 export function paintAiIdle(canvas: HTMLCanvasElement): void {
   const surface = createSurface(canvas);
   if (!surface) return;
-  clearSurface(surface, '#100e0c');
+  clearSurface(surface, '#f3f6f4');
 }

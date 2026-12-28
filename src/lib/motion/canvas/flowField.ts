@@ -43,7 +43,7 @@ export function stepFlowAgents(
 export function drawFlowAgents(
   context: CanvasRenderingContext2D,
   agents: FlowAgent[],
-  color = 'rgba(224,161,90,0.18)'
+  color = 'rgba(31,143,116,0.18)'
 ): void {
   for (const agent of agents) {
     strokeLine(context, agent.px, agent.py, agent.x, agent.y, color, 1.1);
@@ -51,6 +51,6 @@ export function drawFlowAgents(
 }
 
 export function fadeTrails(context: CanvasRenderingContext2D, width: number, height: number, alpha = 0.08): void {
-  context.fillStyle = `rgba(16,14,12,${alpha})`;
+  context.fillStyle = `rgba(243,246,244,${alpha})`;
   context.fillRect(0, 0, width, height);
 }

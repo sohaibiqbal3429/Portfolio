@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section id="home" className="relative flex min-h-screen items-end overflow-hidden pt-24 pb-16 md:items-center md:pb-0">
       <HeroCanvas />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#100e0c]/20 via-transparent to-[#100e0c]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background" />
 
       <div className="shell relative z-10 grid items-end gap-12 py-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
         <div>

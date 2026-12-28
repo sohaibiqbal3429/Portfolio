@@ -28,7 +28,7 @@ export default function AiWorkflow() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative min-h-[280px] overflow-hidden rounded-[1.8rem] border border-white/10">
+          <div className="relative min-h-[280px] overflow-hidden rounded-[1.8rem] border border-line bg-surface">
             <AiFlowCanvas />
             <div className="relative z-10 flex h-full flex-col justify-end p-6">
               <p className="text-xs tracking-[0.2em] text-amber uppercase">Live direction loop</p>
@@ -48,7 +48,7 @@ export default function AiWorkflow() {
                   onFocus={() => setActive(index)}
                   onClick={() => setActive(index)}
                   className={`w-full rounded-2xl border px-5 py-4 text-left transition-all ${
-                    selected ? 'border-amber/50 bg-amber/10' : 'border-white/10 hover:border-white/20'
+                    selected ? 'border-amber/50 bg-amber/10' : 'border-line hover:border-foreground/20'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">

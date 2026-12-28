@@ -31,8 +31,8 @@ export function drawVignette(context: CanvasRenderingContext2D, width: number, h
     height * 0.5,
     Math.max(width, height) * 0.72
   );
-  gradient.addColorStop(0, 'rgba(16,14,12,0)');
-  gradient.addColorStop(1, 'rgba(16,14,12,0.72)');
+  gradient.addColorStop(0, 'rgba(243,246,244,0)');
+  gradient.addColorStop(1, 'rgba(243,246,244,0.72)');
   context.fillStyle = gradient;
   context.fillRect(0, 0, width, height);
 }

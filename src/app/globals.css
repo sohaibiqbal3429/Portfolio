@@ -2,16 +2,17 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  --background: #100e0c;
-  --foreground: #f3eee6;
-  --muted: #a89f93;
-  --amber: #e0a15a;
-  --amber-deep: #c4843a;
-  --charcoal: #171411;
-  --offwhite: #f4efe6;
-  --ink: #1a1612;
-  --line: rgba(243, 238, 230, 0.12);
-  --line-strong: rgba(224, 161, 90, 0.38);
+  --background: #f3f6f4;
+  --foreground: #17302a;
+  --muted: #5b6e69;
+  --amber: #1f8f74;
+  --amber-deep: #176f5a;
+  --charcoal: #e7eeeb;
+  --offwhite: #ffffff;
+  --ink: #17302a;
+  --line: rgba(23, 48, 42, 0.12);
+  --line-strong: rgba(31, 143, 116, 0.42);
+  --surface: #ffffff;
 }
 
 @theme inline {
@@ -23,6 +24,8 @@
   --color-charcoal: var(--charcoal);
   --color-offwhite: var(--offwhite);
   --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
   --font-sans: var(--font-outfit);
   --font-display: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
@@ -49,8 +52,8 @@ body {
 }
 
 ::selection {
-  background: rgba(224, 161, 90, 0.32);
-  color: #fff8ee;
+  background: rgba(31, 143, 116, 0.22);
+  color: #10211d;
 }
 
 ::-webkit-scrollbar {
@@ -58,11 +61,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #14110e;
+  background: #e7eeeb;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c4843a;
+  background: #1f8f74;
   border-radius: 999px;
 }
 
@@ -121,9 +124,9 @@ body {
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(255, 248, 238, 0.04), rgba(255, 248, 238, 0.015));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.72));
   border: 1px solid var(--line);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 18px 50px rgba(23, 48, 42, 0.06);
 }
 
 .amber-btn {
@@ -135,15 +138,15 @@ body {
   padding: 0.8rem 1.35rem;
   border-radius: 999px;
   background: var(--amber);
-  color: #1a120b;
+  color: #f7fffc;
   font-weight: 650;
   letter-spacing: 0.01em;
   transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .amber-btn:hover {
-  background: #ecc07d;
-  box-shadow: 0 12px 40px rgba(224, 161, 90, 0.28);
+  background: #187861;
+  box-shadow: 0 12px 32px rgba(31, 143, 116, 0.22);
 }
 
 .ghost-btn {
@@ -156,13 +159,14 @@ body {
   border-radius: 999px;
   border: 1px solid var(--line);
   color: var(--foreground);
+  background: rgba(255, 255, 255, 0.7);
   font-weight: 600;
   transition: border-color 0.25s ease, background 0.25s ease;
 }
 
 .ghost-btn:hover {
   border-color: var(--line-strong);
-  background: rgba(224, 161, 90, 0.08);
+  background: rgba(31, 143, 116, 0.08);
 }
 
 .grain {
@@ -170,8 +174,8 @@ body {
   position: fixed;
   inset: 0;
   z-index: 80;
-  opacity: 0.09;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 
