@@ -1,13 +1,12 @@
 # Muhammad Sohaib Iqbal — Portfolio
 
-Premium animated portfolio for Muhammad Sohaib Iqbal, Full Stack Developer.
+Editorial portfolio for Muhammad Sohaib Iqbal, Full Stack Developer.
 
 ## Highlights
 
-- Flagship project: [Signal School](https://stategy-iota.vercel.app/)
-- Source: [sohaibiqbal3429/stategy](https://github.com/sohaibiqbal3429/stategy)
-- AI workflow section explaining how Sohaib takes work from AI and still owns the result
-- Motion engine under `src/lib/motion` with canvas scenes, recipes, and choreography
+- Flagship case study: [Signal School](https://stategy-iota.vercel.app/)
+- Dedicated case-study pages with problem, approach, and outcome
+- Quiet editorial design system: Newsreader, Geist, warm paper, restrained motion
 
 ## Getting Started
 
