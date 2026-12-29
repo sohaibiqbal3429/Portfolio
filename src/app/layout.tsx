@@ -1,57 +1,69 @@
-import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Outfit } from "next/font/google";
-import AppProviders from "@/components/providers/AppProviders";
-import "./globals.css";
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
+import Footer from '@/components/layout/Footer';
+import Navbar from '@/components/layout/Navbar';
+import ScrollReset from '@/components/layout/ScrollReset';
+import { site } from '@/data/site';
+import './globals.css';
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
+const geist = Geist({
+  variable: '--font-geist',
+  subsets: ['latin'],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+const newsreader = Newsreader({
+  variable: '--font-newsreader',
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Sohaib Iqbal | Full Stack Developer",
-  description:
-    "Full Stack Developer building scalable systems that feel simple. React, Next.js, Node.js, TypeScript, MongoDB, and AWS.",
+  title: {
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.shortName}`,
+  },
+  description: site.description,
   keywords: [
-    "Full Stack Developer",
-    "React",
-    "Next.js",
-    "Node.js",
-    "TypeScript",
-    "MongoDB",
-    "AWS",
-    "Portfolio",
-    "Signal School",
-    "Stategy",
-    "Cursor",
+    'Full Stack Developer',
+    'React',
+    'Next.js',
+    'Node.js',
+    'TypeScript',
+    'MongoDB',
+    'AWS',
+    'Portfolio',
+    'Signal School',
   ],
-  authors: [{ name: "Muhammad Sohaib Iqbal" }],
+  authors: [{ name: site.name }],
   openGraph: {
-    title: "Muhammad Sohaib Iqbal | Full Stack Developer",
-    description: "Building scalable systems that feel simple. Flagship: Signal School.",
-    type: "website",
-    locale: "en_US",
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
+    type: 'website',
+    locale: 'en_US',
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${newsreader.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground">
-        <AppProviders>{children}</AppProviders>
+      <body className="min-h-full bg-paper text-ink">
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
+        <ScrollReset />
+        <Navbar />
+        <div id="content" tabIndex={-1}>
+          {children}
+        </div>
+        <Footer />
       </body>
     </html>
   );
